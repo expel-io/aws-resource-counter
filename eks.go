@@ -44,7 +44,7 @@ func EKSNodes(sf ServiceFactory, am ActivityMonitor, allRegions bool) int {
 
 	// Print list of errors that happened while retrieving node counts
 	for _, err := range errs {
-		am.SubResourceError(err.Error())
+		am.SubResourceError("%s", err.Error())
 	}
 
 	return nodeCount

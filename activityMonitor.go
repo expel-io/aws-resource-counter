@@ -69,7 +69,7 @@ func (tam *TerminalActivityMonitor) CheckError(err error) bool {
 			tam.ActionError("Either the profile does not exist, is misspelled or credentials are not stored there.")
 		case "AccessDeniedException":
 			// Construct a message by taking the first part of the string up to a newline character
-			tam.ActionError(parts[0])
+			tam.ActionError("%s", parts[0])
 		case "InvalidClientTokenId":
 			// Construct a message that indicates an unsupported region
 			tam.ActionError("The region is not supported for this account.")
